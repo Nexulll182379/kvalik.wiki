@@ -233,3 +233,64 @@ if __name__=="__main__":
     w = Login()
     w.show()
     sys.exit(app.exec())
+
+## shop_app(База данных)
+CREATE DATABASE shop_app;
+USE shop_app;
+
+-- drop DATABASE shop_app;
+CREATE DATABASE IF NOT EXISTS shop_app;
+USE shop_app;
+
+-- 👤 Пользователи
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(50) NOT NULL
+);
+
+-- 📂 Категории
+CREATE TABLE categories (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) UNIQUE NOT NULL
+);
+
+-- 🛍️ Товары
+CREATE TABLE products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    category_id INT,
+    price DECIMAL(10,2),
+    discount INT DEFAULT 0,
+    date DATE,
+    image VARCHAR(255),
+    FOREIGN KEY (category_id) REFERENCES categories(id)
+);
+
+-- 🛒 Корзина
+CREATE TABLE cart (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    product_id INT,
+    quantity INT DEFAULT 1,
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (product_id) REFERENCES products(id)
+);
+
+-- Пользователь
+INSERT INTO users (username, password) VALUES
+('admin', '123'),
+('user', '123');
+
+-- Категории
+INSERT INTO categories (name) VALUES
+('Телефоны'),
+('Ноутбуки'),
+('Аксессуары');
+
+-- Товары
+INSERT INTO products (name, category_id, price, discount, date, image) VALUES
+('iPhone 13', 1, 80000, 10, '2024-01-01', ''),
+('Samsung Galaxy S21', 1, 60000, 0, '2024-02-01', ''),
+('MacBook Air', 2, 120000, 15, '2024-03-01', ''),
+('Наушники', 3, 5000, 5, '2024-04-01', '');
