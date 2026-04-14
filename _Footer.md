@@ -1,4 +1,4 @@
-# Main1(Главное окно)
+1. #Main1(Главное окно)
 import sys
 import pymysql
 from datetime import datetime
@@ -186,7 +186,7 @@ if __name__ == "__main__":
     w.show()
     sys.exit(app.exec())
 
-# Login(Окно авторизации)
+2. #Login(Окно авторизации)
 import pymysql
 import sys
 from PyQt6 import uic
@@ -234,7 +234,7 @@ if __name__=="__main__":
     w.show()
     sys.exit(app.exec())
 
-## shop_app(База данных)
+3. #shop_app(База данных)
 CREATE DATABASE shop_app;
 USE shop_app;
 
